@@ -201,7 +201,7 @@ footer svg { width: 16px }
   color: #fff6ff; padding: clamp(24px, 4vw, 42px); max-width: min(510px, 92vw);
   max-height: 90dvh; overflow: auto; gap: 18px;
 }
-.panel [data-slot=dialog-title] { font: 700 36px/1.08 var(--pixel) }
+.panel [data-slot=dialog-title] { margin: 0; font: 700 36px/1.08 var(--pixel) }
 .panel [data-slot=dialog-close] { width: 40px; height: 40px }
 .panel [data-slot=dialog-close] svg { width: 22px; height: 22px }
 .panel p { margin: 0; font-size: 16px }

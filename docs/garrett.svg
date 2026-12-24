@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 28" shape-rendering="crispEdges" fill-rule="evenodd">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="#fffef7"/><stop offset=".66" stop-color="#fff4ff"/><stop offset="1" stop-color="#e9caff"/>
+    </linearGradient>
+    <linearGradient id="rose" x2="0" y2="1">
+      <stop stop-color="#ffaaae"/><stop offset=".55" stop-color="#ff75ab"/><stop offset="1" stop-color="#ff50a5"/>
+    </linearGradient>
+    <path id="r" d="M0 3h3v1h1V3h2v3H4v1H3v4H0z"/>
+    <path id="e" d="M1 3h6v1h1v4H3v1h5v1H7v1H1v-1H0V4h1zM3 5v1.5h2V5z"/>
+    <path id="t" d="M1 1h3v2h2v2H4v4h2v2H2v-1H1V5H0V3h1z"/>
+    <g id="first">
+      <path d="M2 0h6v1h1v2H6V2H3v7h3V7H5V5h4v5H8v1H2v-1H1V9H0V2h1V1h1z"/>
+      <path transform="translate(10)" d="M1 3h6v1h1v7H1v-1H0V7h1V6h4V5H1zM3 8v1h2V8z"/>
+      <use href="#r" x="19"/><use href="#r" x="26"/><use href="#e" x="33"/>
+      <use href="#t" x="42"/><use href="#t" x="49"/>
+    </g>
+    <g id="last">
+      <path d="M0 0h9v2H6v9H3V2H0z"/>
+      <use href="#r" x="9"/>
+      <path transform="translate(16)" d="M1 3h6v1h1v6H7v1H1v-1H0V4h1zM3 5v4h2V5z"/>
+      <path transform="translate(25)" d="M0 3h3v6h2V3h3v10H7v1H0v-2h5v-1H1v-1H0z"/>
+      <use href="#e" x="34"/><use href="#r" x="43"/>
+    </g>
+  </defs>
+  <use href="#first" x=".6" y=".9" fill="#722ca0"/>
+  <use href="#first" y=".6" fill="#b285ea"/>
+  <use href="#first" fill="url(#ice)"/>
+  <use href="#last" x=".6" y="13.9" fill="#601980"/>
+  <use href="#last" y="13.6" fill="#c62b84"/>
+  <use href="#last" y="13" fill="url(#rose)"/>
+</svg>

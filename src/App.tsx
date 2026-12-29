@@ -24,7 +24,8 @@ function loadProgress() {
 
 function App() {
   const [found, setFound] = useState(loadProgress)
-  const [panel, setPanel] = useState<number | 'help' | null>(null)
+  const [panel, setPanel] = useState<number | 'help'>('help')
+  const [open, setOpen] = useState(false)
   const [showAll, setShowAll] = useState(false)
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
   const project = typeof panel === 'number' ? projects[panel] : null
@@ -46,9 +47,15 @@ function App() {
     }
   }
 
+  // Keep the last panel mounted throughout the dialog's exit animation.
+  function openPanel(content: number | 'help') {
+    setPanel(content)
+    setOpen(true)
+  }
+
   function discover(i: number) {
     if (!found.includes(i)) save([...found, i])
-    setPanel(i)
+    openPanel(i)
   }
 
   const [round, setRound] = useState(0)
@@ -56,7 +63,7 @@ function App() {
     save([])
     setRound(round + 1)
     setShowAll(false)
-    setPanel(null)
+    setOpen(false)
   }
 
   return (
@@ -81,12 +88,12 @@ function App() {
           <p>DevOps engineer &amp; electrical engineering student.<br />Aspiring <strong>neural interface engineer.</strong></p>
           <div className="actions">
             <a className="action primary" href="#projects"><FolderOpen />View projects</a>
-            <Button className="action secondary" onClick={() => setPanel('help')}><Gamepad2 />How to play</Button>
+            <Button className="action secondary" onClick={() => openPanel('help')}><Gamepad2 />How to play</Button>
           </div>
         </div>
-        <Skyline key={round} paused={panel !== null} showAll={showAll || reduced} found={found} onFind={discover} />
+        <Skyline key={round} paused={open} showAll={showAll || reduced} found={found} onFind={discover} />
         <div className="hud">
-          <Button variant="ghost" className="progress" onClick={() => setPanel('help')}>
+          <Button variant="ghost" className="progress" onClick={() => openPanel('help')}>
             <Egg />
             <span aria-live="polite">
               {complete ? 'All eggs found!' : <><b>{found.length}</b> / {projects.length} eggs found</>}
@@ -105,7 +112,7 @@ function App() {
         <h2>Projects</h2>
         <div className="project-list">
           {projects.map(({ title, repo, stack }, i) => (
-            <Button key={repo} className="project" variant="ghost" onClick={() => setPanel(i)}>
+            <Button key={repo} className="project" variant="ghost" onClick={() => openPanel(i)}>
               <ProjectEgg index={i} />
               <span><b>{title}</b><small>{stack.slice(0, 3).join(' · ')}</small></span>
               <ArrowUpRight />
@@ -135,7 +142,7 @@ function App() {
       </section>
       <footer className="section"><span>© {year} Garrett Troyer</span><a href="#home">Back to the skyline <ArrowUp /></a></footer>
 
-      <Dialog open={panel !== null} onOpenChange={open => { if (!open) setPanel(null) }}>
+      <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="panel">
           {project && typeof panel === 'number' ? (
             <>
@@ -152,9 +159,9 @@ function App() {
               <DialogTitle>{complete ? 'Skyline complete!' : 'How to play'}</DialogTitle>
               <DialogDescription>{complete ? 'You connected every project in the skyline. Start a new hunt whenever you like.' : 'Twelve eggs are hidden across Austin. Click, tap, or tab to an egg to open a project and add it to your collection.'}</DialogDescription>
               {!complete && <p>{showAll || reduced ? 'Every egg is lit up.' : 'Watch for glints. The eggs light up one by one, faster as you explore.'} You can also browse the project archive without collecting eggs.</p>}
-              {!complete && !showAll && !reduced && <Button className="action primary" onClick={() => { setShowAll(true); setPanel(null) }}>Light up all eggs</Button>}
+              {!complete && !showAll && !reduced && <Button className="action primary" onClick={() => { setShowAll(true); setOpen(false) }}>Light up all eggs</Button>}
               {(found.length > 0 || showAll) && <Button className="action secondary" onClick={reset}>Restart hunt</Button>}
-              <Button variant="ghost" className="return" onClick={() => setPanel(null)}>Back to the skyline</Button>
+              <Button variant="ghost" className="return" onClick={() => setOpen(false)}>Back to the skyline</Button>
             </>
           )}
         </DialogContent>

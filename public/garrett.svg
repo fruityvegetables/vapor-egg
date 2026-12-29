@@ -1,32 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 28" shape-rendering="crispEdges" fill-rule="evenodd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 605 209" fill-rule="evenodd">
   <defs>
-    <linearGradient id="ice" x2="0" y2="1">
-      <stop stop-color="#fffef7"/><stop offset=".66" stop-color="#fff4ff"/><stop offset="1" stop-color="#e9caff"/>
-    </linearGradient>
-    <linearGradient id="rose" x2="0" y2="1">
-      <stop stop-color="#ffaaae"/><stop offset=".55" stop-color="#ff75ab"/><stop offset="1" stop-color="#ff50a5"/>
-    </linearGradient>
-    <path id="r" d="M0 3h3v1h1V3h2v3H4v1H3v4H0z"/>
-    <path id="e" d="M1 3h6v1h1v4H3v1h5v1H7v1H1v-1H0V4h1zM3 5v1.5h2V5z"/>
-    <path id="t" d="M1 1h3v2h2v2H4v4h2v2H2v-1H1V5H0V3h1z"/>
-    <g id="first">
-      <path d="M2 0h6v1h1v2H6V2H3v7h3V7H5V5h4v5H8v1H2v-1H1V9H0V2h1V1h1z"/>
-      <path transform="translate(10)" d="M1 3h6v1h1v7H1v-1H0V7h1V6h4V5H1zM3 8v1h2V8z"/>
-      <use href="#r" x="19"/><use href="#r" x="26"/><use href="#e" x="33"/>
-      <use href="#t" x="42"/><use href="#t" x="49"/>
+    <path id="r" d="M0 0H60L77 17V49L62 64L80 96H51L33 59V48H50V22H27V96H0Z"/>
+    <path id="e" d="M0 0H71L64 22H27V37H65V57H27V74H71L64 96H0Z"/>
+    <path id="t" d="M0 0H79L73 23H51V96H23V23H0Z"/>
+    <g id="first" transform="translate(18 1) skewX(-9)">
+      <path d="M18 0H79L72 22H27V74H52V58H39V38H78V96H16L0 80V18Z"/>
+      <path transform="translate(82)" d="M0 96L22 0H67L88 96H60L57 79H30L27 96ZM34 59H53L45 19H42Z"/>
+      <use xlink:href="#r" x="175"/><use xlink:href="#r" x="260"/>
+      <use xlink:href="#e" x="345"/><use xlink:href="#t" x="422"/><use xlink:href="#t" x="505"/>
     </g>
-    <g id="last">
-      <path d="M0 0h9v2H6v9H3V2H0z"/>
-      <use href="#r" x="9"/>
-      <path transform="translate(16)" d="M1 3h6v1h1v6H7v1H1v-1H0V4h1zM3 5v4h2V5z"/>
-      <path transform="translate(25)" d="M0 3h3v6h2V3h3v10H7v1H0v-2h5v-1H1v-1H0z"/>
-      <use href="#e" x="34"/><use href="#r" x="43"/>
+    <g id="last" transform="translate(15 110) skewX(-9)">
+      <use xlink:href="#t"/>
+      <use xlink:href="#r" x="81"/>
+      <path transform="translate(166)" d="M17 0H64L81 17V79L64 96H17L0 79V17ZM27 22V74H54V22Z"/>
+      <path transform="translate(250)" d="M0 0H30L44 35L58 0H87L57 60V96H30V60Z"/>
+      <use xlink:href="#e" x="340"/><use xlink:href="#r" x="417"/>
     </g>
+    <clipPath id="slices"><path d="M0 23H203V26H0ZM192 64H480V66H192ZM31 159H333V162H31ZM350 187H530V191H350Z"/></clipPath>
   </defs>
-  <use href="#first" x=".6" y=".9" fill="#722ca0"/>
-  <use href="#first" y=".6" fill="#b285ea"/>
-  <use href="#first" fill="url(#ice)"/>
-  <use href="#last" x=".6" y="13.9" fill="#601980"/>
-  <use href="#last" y="13.6" fill="#c62b84"/>
-  <use href="#last" y="13" fill="url(#rose)"/>
+  <use xlink:href="#first" x="-2" y="1" fill="#1dc8d7"/>
+  <use xlink:href="#first" x="2" y="1" fill="#ff1757"/>
+  <use xlink:href="#first" fill="#f6f7ff"/>
+  <use xlink:href="#last" x="2" y="2" fill="#810830"/>
+  <use xlink:href="#last" fill="#ff215b"/>
+  <g clip-path="url(#slices)">
+    <path fill="#080815" d="M0 0H594V209H0Z"/>
+    <use xlink:href="#first" x="-8" fill="#d6f9ff"/>
+    <use xlink:href="#last" x="10" fill="#ff4073"/>
+  </g>
+  <path fill="#ff215b" d="M400 102H522V104H400ZM18 200H74V202H18ZM536 167H552L529 206H513ZM559 167H575L552 206H536ZM582 167H598L575 206H559Z"/>
 </svg>

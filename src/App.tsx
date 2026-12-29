@@ -64,8 +64,7 @@ function App() {
       <section id="home" className="hero" aria-label="Garrett Troyer’s Austin skyline">
         <header>
           <a href="#home" className="logo" aria-label="Garrett Troyer home">
-            <img width="40" height="35" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />
-            GT<span>_</span>
+            <img width="63" height="31" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />
           </a>
           <nav aria-label="Main">
             <a href="#projects">Projects</a>
@@ -78,7 +77,7 @@ function App() {
         </header>
         <div className="intro">
           <div className="location"><MapPin size={17} strokeWidth={2.5} />Austin, TX</div>
-          <h1><img src={`${import.meta.env.BASE_URL}garrett.svg`} alt="Garrett Troyer" width="560" height="280" /></h1>
+          <h1><img src={`${import.meta.env.BASE_URL}garrett.svg`} alt="Garrett Troyer" width="605" height="209" /></h1>
           <p>DevOps engineer &amp; electrical engineering student.<br />Aspiring <strong>neural interface engineer.</strong></p>
           <div className="actions">
             <a className="action primary" href="#projects"><FolderOpen />View projects</a>

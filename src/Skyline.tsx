@@ -3,21 +3,19 @@ import { Button } from './components/ui/button'
 import { nextHint, revealTimes } from './discovery'
 import { projects } from './projects'
 
-// Pixel coordinates on the 800 × 480 illustration.
+// Positions on the rooftop illustration, in the circuit's 800 × 480 viewBox.
 const clues = [
-  [527, 387, '#57f9ff'], [470, 224, '#ffd45b'], [668, 151, '#ff679c'],
-  [411, 145, '#7cffee'], [743, 295, '#8affab'], [605, 321, '#ff88d6'],
-  [371, 308, '#f99afd'], [698, 400, '#ffcd70'], [547, 247, '#84ffff'],
-  [601, 80, '#c598ff'], [436, 363, '#ff9386'], [717, 217, '#6cfaff'],
+  [499, 375, '#45faff'], [470, 222, '#ff367c'], [674, 115, '#ff4278'],
+  [419, 144, '#4cfcff'], [736, 298, '#70faff'], [638, 325, '#ff5ab4'],
+  [399, 287, '#ff3c96'], [684, 387, '#ff4078'], [534, 266, '#54efff'],
+  [542, 79, '#ae87ff'], [432, 351, '#bd8aff'], [709, 214, '#6cfaff'],
 ] as const
 
-export function Egg({ color = '#ff77c4' }: { color?: string }) {
+export function Egg({ color = '#ff3066' }: { color?: string }) {
   return (
-    <svg className="egg" width="28" height="32" viewBox="0 0 14 16" shapeRendering="crispEdges" aria-hidden="true">
-      <path fill="#150e38" d="M5 0h4v1h2v2h1v2h1v3h1v5h-1v1h-1v1h-2v1H4v-1H2v-1H1v-1H0V8h1V5h1V3h1V1h2z"/>
-      <path fill={color} d="M5 1h4v1h1v1h1v2h1v3h1v5h-2v1h-1v1H4v-1H3v-1H1V8h1V5h1V3h1V2h1z"/>
-      <path fill="#fff7df" d="M5 1h4v1h1v1H6v1H5v2H3V3h1V2h1zM2 8h2v2H2zm2 2h2v2H4zm2-2h2v2H6zm2 2h2v2H8zm2-2h2v2h-2z"/>
-      <path fill="#48147e" opacity=".48" d="M10 3h1v2h1v3h1v5h-2v1h-1v1H4v-1H3v-1h6v-1h2V6h-1z"/>
+    <svg className="egg" width="28" height="32" viewBox="0 0 24 28" fill="none" stroke={color} strokeWidth="2" aria-hidden="true">
+      <path fill="#080917" d="M9 2h6l4 5 3 8v5l-5 6H7l-5-6v-5l3-8z"/>
+      <path d="m3 13 5 4 4-4 4 4 5-4M8 10l3-5m-2 17h6"/>
     </svg>
   )
 }
